@@ -1,0 +1,36 @@
+# TinyShop Root CA (TS-029, decision D28).
+# The trust anchor of TinyShop's private PKI. Its key and certificate live outside the
+# repository, in ~/.tinyshop-pki/root/ (decision 1 of TS-029); this file only holds the rules.
+#
+# Create the root's certificate (from ~/.tinyshop-pki/root/):
+#   openssl req -x509 -new -key root.key -passin env:TINYSHOP_ROOT_PASS \
+#     -config <repo>/tinyshop/infrastructure/pki/root.cnf -days 3650 -out root.crt
+
+# ---------------------------------------------------------------------------
+# "openssl req": the root's own, self-signed certificate
+# ---------------------------------------------------------------------------
+[req]
+# Take the name from root_dn below instead of asking interactively.
+prompt             = no
+distinguished_name = root_dn
+# The extensions for "req -x509", so the command line doesn't have to name them.
+x509_extensions    = root_ext
+# Sign with SHA-384, as strong as the P-384 key. (The lifetime can't be set here:
+# "req" has no config setting for it, so -days stays on the command line.)
+default_md         = sha384
+
+[root_dn]
+O  = TinyShop
+CN = TinyShop Root CA
+
+[root_ext]
+# A CA, and at most one more CA below it (the issuing intermediate). The intermediate
+# itself carries pathlen:0, so the chain ends there even if this limit were looser.
+basicConstraints     = critical, CA:TRUE, pathlen:1
+# The key may only sign certificates and revocation lists (CRLs), nothing else.
+keyUsage             = critical, keyCertSign, cRLSign
+# A hash of the public key. Certificates signed by this root carry the same value as their
+# Authority Key Identifier, which tells a verifier exactly which key signed them.
+subjectKeyIdentifier = hash
+# No SAN: a root isn't a server; it's trusted because it's in the trust store, not by name.
+# No EKU: restricting a root's purposes would restrict every certificate below it.

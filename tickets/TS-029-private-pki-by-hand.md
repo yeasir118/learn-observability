@@ -137,3 +137,4 @@ Write the answers in `notes/m1_5.md`.
 ## Activity log
 - 2026-11-19: Created with epic TS-027
 - 2026-11-28: Refined: decisions 1-10, phases, final acceptance criteria and questions; 5 → 8 points (scripts, a CI job and `tls.md`). Started (branch `TS-029-private-pki-by-hand`)
+- 2026-11-29: Phase 1 done: the root CA (`root.cnf`; key and certificate in `~/.tinyshop-pki/root/`)
