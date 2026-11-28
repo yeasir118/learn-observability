@@ -33,6 +33,9 @@ secrets/
 *.srl
 *.pfx
 *.p12
+# Everything the PKI scripts generate (TS-029): keys, certificates, CSRs and
+# the CA database (index.txt, serial, ...). The root key lives outside the repo.
+tinyshop/infrastructure/pki/out/
 
 # Learning material, committed on purpose: public certificates, CSRs and
 # public keys from the openssl side-track, and public websites' certificates
