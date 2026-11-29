@@ -46,7 +46,7 @@ x-dotnet-healthcheck: &dotnet-healthcheck
 # What every service database shares. Each database writes its own environment, volumes and
 # networks (see product-db).
 x-postgres: &postgres
-  image: postgres:18-alpine
+  image: postgres:19-alpine
   healthcheck:
     # "$$" escapes Compose's own interpolation, so the variables are expanded
     # by the shell inside the container, from the container's environment.
