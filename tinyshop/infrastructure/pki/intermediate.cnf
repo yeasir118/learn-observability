@@ -1,11 +1,16 @@
 # TinyShop Issuing CA (TS-029): the intermediate that signs every leaf certificate.
-# This file only builds its CSR (certificate signing request): a name and a public key.
-# What the intermediate may DO (CA, pathlen, EKU, name constraints) is decided by the root
-# when it signs, in root.cnf's [intermediate_ext], not here.
+# Two halves, read by two different commands:
+#   1. "openssl req" reads [req]: the intermediate ASKING the root for its own certificate.
+#      What the intermediate may do (CA, pathlen, EKU, name constraints) is decided by the
+#      root, in root.cnf's [intermediate_ext], not here.
+#   2. "openssl ca" reads [ca]: the intermediate SIGNING leaves, with the profiles below.
 #
 #   openssl req -new -key out/intermediate/intermediate.key -config intermediate.cnf \
 #     -out out/intermediate/intermediate.csr
 
+# ---------------------------------------------------------------------------
+# "openssl req": the intermediate's own CSR, sent to the root
+# ---------------------------------------------------------------------------
 [req]
 # Take the name from intermediate_dn below instead of asking interactively.
 prompt             = no
@@ -17,3 +22,67 @@ default_md         = sha384
 # O must equal the root's O: root.cnf's policy_intermediate says "organizationName = match".
 O  = TinyShop
 CN = TinyShop Issuing CA
+
+# ---------------------------------------------------------------------------
+# "openssl ca": the intermediate signing leaves. Run from out/intermediate/,
+# because every path below is relative to it (dir = .):
+#   openssl ca -batch -notext -config <repo>/tinyshop/infrastructure/pki/intermediate.cnf \
+#     -extensions server_client_ext -in <csr> -out <crt>
+# ---------------------------------------------------------------------------
+[ca]
+default_ca = issuing_ca
+
+[issuing_ca]
+dir             = .
+# The intermediate's own records, the same layout as the root's (see root.cnf).
+database        = $dir/db/index.txt
+serial          = $dir/db/serial
+new_certs_dir   = $dir/db/certs
+certificate     = $dir/intermediate.crt
+private_key     = $dir/intermediate.key
+# SHA-256 is enough for 30-day leaves.
+default_md      = sha256
+# Lifetime of every leaf: 30 days (decision D28).
+default_days    = 30
+policy          = policy_leaf
+# Allow a new leaf with the same name while the old one is still valid (renewal).
+unique_subject  = no
+# Copy extensions from the CSR into the certificate: this is how a leaf's names (SAN) get in.
+# Only extensions the profile doesn't set are copied; the profile always wins.
+# Safe because every profile sets basicConstraints (CA:FALSE), keyUsage and EKU itself.
+copy_extensions = copy
+
+# Which name fields a CSR must have before the intermediate will sign it.
+[policy_leaf]
+# Must equal the intermediate's own O (TinyShop).
+organizationName = match
+# Must be present; any value (e.g. gateway.tinyshop.internal).
+commonName       = supplied
+
+# ---------------------------------------------------------------------------
+# Leaf profiles: pick one with -extensions. No SAN here: it comes from the CSR.
+# ---------------------------------------------------------------------------
+
+# "server": components that only answer and never call another TinyShop component over TLS
+# (payment-service, the databases).
+[server_ext]
+# Not a CA: even a stolen leaf key can't sign certificates.
+basicConstraints       = critical, CA:FALSE
+# In TLS 1.3 the leaf's key only signs the handshake (CertificateVerify). Nothing else.
+# (No keyEncipherment: that was RSA key exchange, which TLS 1.3 removed; an EC key can't do it.)
+keyUsage               = critical, digitalSignature
+# May be used to prove a server's identity, nothing else.
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+# The intermediate's Subject Key Identifier, so verifiers find the right signer.
+authorityKeyIdentifier = keyid:always
+
+# "server-client": components that answer AND call others (frontend, gateway, product-,
+# user-, order-service). The client side is used for mutual TLS in TS-034.
+[server_client_ext]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+# The only difference from server_ext: it may also prove a client's identity.
+extendedKeyUsage       = serverAuth, clientAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always

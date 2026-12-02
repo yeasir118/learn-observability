@@ -43,7 +43,7 @@ subjectKeyIdentifier = hash
 # ---------------------------------------------------------------------------
 [ca]
 default_ca = root_ca
-
+    
 [root_ca]
 dir            = .
 # The CA's record of everything it has signed, one line per certificate:

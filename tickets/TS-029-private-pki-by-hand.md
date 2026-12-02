@@ -139,3 +139,4 @@ Write the answers in `notes/m1_5.md`.
 - 2026-11-28: Refined: decisions 1-10, phases, final acceptance criteria and questions; 5 → 8 points (scripts, a CI job and `tls.md`). Started (branch `TS-029-private-pki-by-hand`)
 - 2026-11-29: Phase 1 done: the root CA (`root.cnf`; key and certificate in `~/.tinyshop-pki/root/`)
 - 2026-12-02: Phase 2 done: the intermediate (`intermediate.cnf`; `[intermediate_ext]` and `[name_constraints]` in `root.cnf`), signed by the root with `openssl ca`
+- 2026-12-03: Phase 3 done: the signing half of `intermediate.cnf` with the `server` and `server-client` profiles, and `leaf.cnf`; three leaves issued by hand (gateway, payment-service, frontend)
