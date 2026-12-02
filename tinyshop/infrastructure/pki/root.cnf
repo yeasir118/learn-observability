@@ -34,3 +34,63 @@ keyUsage             = critical, keyCertSign, cRLSign
 subjectKeyIdentifier = hash
 # No SAN: a root isn't a server; it's trusted because it's in the trust store, not by name.
 # No EKU: restricting a root's purposes would restrict every certificate below it.
+
+# ---------------------------------------------------------------------------
+# "openssl ca": the root signing intermediates. Run from ~/.tinyshop-pki/root/,
+# because every path below is relative to it (dir = .):
+#   openssl ca -config <repo>/tinyshop/infrastructure/pki/root.cnf -extensions intermediate_ext \
+#     -passin env:TINYSHOP_ROOT_PASS -in <csr> -out <crt>
+# ---------------------------------------------------------------------------
+[ca]
+default_ca = root_ca
+
+[root_ca]
+dir            = .
+# The CA's record of everything it has signed, one line per certificate:
+# status (V valid, R revoked, E expired), expiry, revocation date, serial, file name, subject.
+database       = $dir/db/index.txt
+# The next serial number, in hex. Started random (openssl rand -hex 16), then counted up.
+serial         = $dir/db/serial
+# A copy of every certificate signed, named after its serial number.
+new_certs_dir  = $dir/db/certs
+certificate    = $dir/root.crt
+private_key    = $dir/root.key
+default_md     = sha384
+# Lifetime of what the root signs: 2 years for the intermediate (unlike "req", "ca" reads this).
+default_days   = 730
+policy         = policy_intermediate
+# Allow a new intermediate with the same name later (re-keying), while the old one is still valid.
+unique_subject = no
+
+# Which name fields a CSR must have before the root will sign it.
+[policy_intermediate]
+# Must equal the root's own O (TinyShop): the root signs only TinyShop's CAs.
+organizationName = match
+# Must be present; any value.
+commonName       = supplied
+
+# What the root grants the intermediate. The CSR asks for nothing; the root decides.
+[intermediate_ext]
+# A CA that may sign leaves only: no CA below it.
+basicConstraints       = critical, CA:TRUE, pathlen:0
+# Its key may sign certificates and revocation lists, nothing else.
+keyUsage               = critical, keyCertSign, cRLSign
+# What its certificates may be used for: TLS servers and TLS clients (mTLS, TS-034).
+# Many programs apply this to everything it signs, so it can't issue e.g. code-signing certificates.
+extendedKeyUsage       = serverAuth, clientAuth
+subjectKeyIdentifier   = hash
+# The root's own Subject Key Identifier, so verifiers find the right signer.
+authorityKeyIdentifier = keyid:always
+# The names it may issue for. Anything else is rejected by every verifier that checks
+# constraints, even with a valid signature (decision D29).
+nameConstraints        = critical, @name_constraints
+
+[name_constraints]
+# tinyshop.internal and every name under it (gateway.tinyshop.internal, ...).
+permitted;DNS.0 = tinyshop.internal
+permitted;DNS.1 = localhost
+# Exactly these addresses (the mask of all ones means "this one address only").
+permitted;IP.0  = 127.0.0.1/255.255.255.255
+permitted;IP.1  = ::1/ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+# URIs whose host is tinyshop.internal: the SPIFFE IDs of TS-034 (spiffe://tinyshop.internal/...).
+permitted;URI.0 = tinyshop.internal

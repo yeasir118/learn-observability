@@ -1,0 +1,19 @@
+# TinyShop Issuing CA (TS-029): the intermediate that signs every leaf certificate.
+# This file only builds its CSR (certificate signing request): a name and a public key.
+# What the intermediate may DO (CA, pathlen, EKU, name constraints) is decided by the root
+# when it signs, in root.cnf's [intermediate_ext], not here.
+#
+#   openssl req -new -key out/intermediate/intermediate.key -config intermediate.cnf \
+#     -out out/intermediate/intermediate.csr
+
+[req]
+# Take the name from intermediate_dn below instead of asking interactively.
+prompt             = no
+distinguished_name = intermediate_dn
+# The hash for the CSR's own signature (the requester proves it holds the private key).
+default_md         = sha384
+
+[intermediate_dn]
+# O must equal the root's O: root.cnf's policy_intermediate says "organizationName = match".
+O  = TinyShop
+CN = TinyShop Issuing CA
