@@ -1,0 +1,43 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            e6:8e:8d:06:05:dc:2f:93:20:17:4b:13:b0:b1:cd:69
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=TinyShop, CN=TinyShop Issuing CA
+        Validity
+            Not Before: Dec  4 17:57:44 2026 GMT
+            Not After : Jan  3 17:57:44 2027 GMT
+        Subject: O=TinyShop, CN=www.example.com
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:45:c0:18:1d:ef:79:ac:15:b0:47:5d:11:ba:e5:
+                    53:59:26:02:27:ed:cf:a4:0f:2b:2b:30:48:0d:01:
+                    6a:bc:2a:1b:95:56:48:ca:f7:66:36:1d:75:bc:70:
+                    c1:7b:56:4f:4e:00:ae:48:97:c7:e2:32:ea:9f:62:
+                    05:b4:b8:a7:e3
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication
+            X509v3 Subject Key Identifier: 
+                B3:6C:DE:C6:55:31:2C:3E:C9:11:C5:93:AD:B6:C6:DF:5F:3D:B8:B6
+            X509v3 Authority Key Identifier: 
+                6D:CD:D2:1A:D2:09:BD:72:DE:B0:88:C3:74:C4:3E:AF:5B:8B:F1:3E
+            X509v3 Subject Alternative Name: 
+                DNS:www.example.com
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:65:02:31:00:ce:f9:91:87:1f:6d:ce:a6:83:00:a7:64:e2:
+        4d:95:e0:72:87:5e:ec:cd:06:fd:ed:cc:d9:78:f1:02:8a:7a:
+        d4:fd:0e:9c:04:9e:92:6c:25:61:7a:89:19:71:81:4b:7c:02:
+        30:0b:ba:28:b8:54:7b:24:62:eb:8b:dd:e7:64:e0:d8:a0:2d:
+        ad:14:74:f3:d9:4f:4d:6d:6a:a0:78:c8:56:2f:7d:c3:2b:93:
+        80:d4:11:78:b5:aa:c1:36:04:ad:6c:fa:33

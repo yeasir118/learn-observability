@@ -39,12 +39,15 @@ tinyshop/infrastructure/pki/out/
 
 # Learning material, committed on purpose: public certificates, CSRs and
 # public keys from the openssl side-track, and public websites' certificates
-# kept as evidence. Private keys (privkey-*.pem) stay ignored even here.
+# kept as evidence (including a snapshot of TS-029's PKI: certificates, CSRs
+# and a CRL). Private keys (*.key, privkey-*.pem) stay ignored even here.
 !side-track/**/*.crt
 !side-track/**/*.csr
 !side-track/**/*.srl
 !side-track/**/pubkey-*.pem
 !notes/evidence/**/*.crt
+!notes/evidence/**/*.csr
+!notes/evidence/**/crl.pem
 
 # --------------------------------------------------------------------------
 # .NET

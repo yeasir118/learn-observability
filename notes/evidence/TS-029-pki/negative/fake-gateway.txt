@@ -1,0 +1,35 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            37:a2:1e:7c:35:2b:da:20:80:6c:cb:54:f4:e8:d8:d4:eb:29:c0:95
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=TinyShop, CN=TinyShop Root CA
+        Validity
+            Not Before: Dec  4 18:12:05 2026 GMT
+            Not After : Dec 11 18:12:05 2026 GMT
+        Subject: O=TinyShop, CN=gateway.tinyshop.internal
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:d6:81:ae:7b:36:22:29:35:2f:59:ab:fd:d7:1b:
+                    c7:41:f8:2e:ee:82:53:6f:b8:17:5a:7c:f6:4e:d7:
+                    a8:6a:b0:4f:79:fc:b4:f2:fd:0b:88:0f:59:38:5c:
+                    82:b3:ba:3a:27:a3:ac:d0:06:fb:fd:10:18:f8:1a:
+                    61:60:35:cc:d1
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Subject Alternative Name: 
+                DNS:gateway.tinyshop.internal
+            X509v3 Subject Key Identifier: 
+                E9:4F:68:B2:A1:FE:7F:84:E1:D3:94:62:35:EA:54:55:DF:31:5C:44
+            X509v3 Authority Key Identifier: 
+                BA:6D:46:11:A2:05:52:25:1C:C5:F3:5B:1B:6A:D2:4F:99:FA:13:31
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:45:02:21:00:e2:9b:31:f2:ce:35:c5:31:70:e4:cb:5d:34:
+        c0:ac:7a:0e:2c:c0:17:24:c5:6f:79:5a:29:17:1a:db:9d:22:
+        7a:02:20:15:86:e3:60:24:d7:bc:b2:52:5a:81:ee:51:ae:f9:
+        86:12:b0:c8:c3:ac:c8:f4:a7:24:05:c4:00:c7:0b:06:d9

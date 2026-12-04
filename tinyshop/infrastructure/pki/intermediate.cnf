@@ -51,6 +51,11 @@ unique_subject  = no
 # Only extensions the profile doesn't set are copied; the profile always wins.
 # Safe because every profile sets basicConstraints (CA:FALSE), keyUsage and EKU itself.
 copy_extensions = copy
+# Revocation (openssl ca -revoke, then -gencrl):
+# a counter written into each CRL (Certificate Revocation List), so clients can tell newer from older
+crlnumber        = $dir/db/crlnumber
+# each CRL says "a new one comes within 7 days" (Next Update); after that it's stale
+default_crl_days = 7
 
 # Which name fields a CSR must have before the intermediate will sign it.
 [policy_leaf]

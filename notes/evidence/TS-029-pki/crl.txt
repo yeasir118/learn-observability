@@ -1,0 +1,28 @@
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=TinyShop, CN=TinyShop Issuing CA
+        Last Update: Dec  4 18:29:35 2026 GMT
+        Next Update: Dec 11 18:29:35 2026 GMT
+        CRL extensions:
+            X509v3 CRL Number: 
+                1
+Revoked Certificates:
+    Serial Number: E68E8D0605DC2F9320174B13B0B1CD66
+        Revocation Date: Dec  4 18:27:48 2026 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Superseded
+    Serial Number: E68E8D0605DC2F9320174B13B0B1CD69
+        Revocation Date: Dec  4 18:28:37 2026 GMT
+        CRL entry extensions:
+            X509v3 CRL Reason Code: 
+                Superseded
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:64:02:30:7b:e0:b5:62:43:6d:9f:ca:e8:1e:5a:23:cb:cc:
+        50:53:e4:af:d1:07:38:8f:7c:82:7f:e9:e3:43:dd:47:57:e5:
+        f9:05:71:ad:71:8f:44:de:51:bd:fb:8b:de:80:b6:76:02:30:
+        47:b7:c7:2d:72:0b:56:8d:ae:06:55:3a:dc:5a:a8:97:08:30:
+        a1:6b:e8:8f:c5:01:7b:62:08:79:30:05:a7:74:cf:f5:5c:69:
+        86:4a:35:2a:d9:8b:d0:2f:bc:53:65:1e

@@ -1,0 +1,39 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            3d:0f:67:49:c6:ae:24:2f:2a:ef:64:af:b9:73:4f:9d:cb:1d:45:cd
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: O=TinyShop, CN=TinyShop Root CA
+        Validity
+            Not Before: Nov 28 19:38:45 2026 GMT
+            Not After : Nov 25 19:38:45 2036 GMT
+        Subject: O=TinyShop, CN=TinyShop Root CA
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:a6:a7:b6:5d:e3:ee:9d:09:1f:0d:4a:93:78:f1:
+                    ba:ad:22:04:e3:ac:3b:72:98:be:64:bd:91:3d:d6:
+                    39:08:ab:39:68:bd:64:c9:18:0a:22:aa:ba:e5:57:
+                    51:24:0c:ce:4f:b7:29:8a:b7:10:ec:f6:5a:19:88:
+                    fe:18:f9:00:6d:d5:d9:87:23:e3:5e:0b:7a:39:9e:
+                    50:6a:4b:47:3f:56:85:8f:90:27:61:b7:6f:80:68:
+                    36:4f:dc:ed:c0:b4:e3
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:1
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Subject Key Identifier: 
+                C8:CF:82:CC:BA:18:C3:C0:EF:4E:9B:0B:98:4F:7C:72:AF:78:3C:D7
+    Signature Algorithm: ecdsa-with-SHA384
+    Signature Value:
+        30:66:02:31:00:f1:51:f8:c9:14:c8:a4:20:40:6e:4b:87:68:
+        f3:d3:33:fd:21:67:d1:e3:bc:7e:e0:e3:93:43:16:12:0b:5b:
+        bf:73:9d:b1:40:e9:f0:27:63:9f:b1:30:2b:43:fa:82:cc:02:
+        31:00:eb:a9:f3:b1:2d:f5:43:a5:59:c7:0b:45:47:9a:d4:36:
+        cf:fe:5d:2b:a4:8a:b6:5b:93:64:d7:3e:40:1f:5f:37:c1:f9:
+        fe:0a:2d:e3:20:8b:a6:9e:a5:44:0a:9d:8f:80

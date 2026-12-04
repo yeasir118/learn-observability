@@ -1,0 +1,5 @@
+V	270101184259Z		E68E8D0605DC2F9320174B13B0B1CD65	unknown	/O=TinyShop/CN=gateway.tinyshop.internal
+R	270101184643Z	261204182748Z,superseded	E68E8D0605DC2F9320174B13B0B1CD66	unknown	/O=TinyShop/CN=payment-service.tinyshop.internal
+V	270101184917Z		E68E8D0605DC2F9320174B13B0B1CD67	unknown	/O=TinyShop/CN=frontend.tinyshop.internal
+V	270101185419Z		E68E8D0605DC2F9320174B13B0B1CD68	unknown	/O=TinyShop/CN=payment-service.tinyshop.internal
+R	270103175744Z	261204182837Z,superseded	E68E8D0605DC2F9320174B13B0B1CD69	unknown	/O=TinyShop/CN=www.example.com
