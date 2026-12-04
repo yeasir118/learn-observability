@@ -50,7 +50,7 @@ Written in TS-028, from a packet capture of the system before TLS ([evidence](..
 ## 2. The PKI
 
 ```
-TinyShop Root CA          ECDSA P-384, 10 years   key encrypted, outside the repository; signs only intermediates
+TinyShop Root CA          ECDSA P-384, 10 years   key encrypted, outside the repository; signs only intermediates; name-constrained
   └── TinyShop Issuing CA   ECDSA P-384, 2 years    pathlen:0, name-constrained; signs every leaf
         └── <component>.tinyshop.internal           ECDSA P-256, 30 days, profile server or server-client
 ```
@@ -75,6 +75,8 @@ TinyShop Root CA          ECDSA P-384, 10 years   key encrypted, outside the rep
 | `issue-all.sh` | every component in the inventory (§3) |
 | `verify-all.sh` | proves what the PKI accepts and rejects (§2.4); CI's `pki` job runs it |
 
+If `root.cnf` changes, the root must be **recreated** (a certificate can't be edited), and with it the intermediate and every leaf. That happened once, in TS-029 phase 6, when the root got its name constraints.
+
 **One rule behind every file: the requester asks, the signer decides.** A CSR carries only a name, a public key and, for a leaf, its SAN. Everything else (is it a CA, what may it do, for how long) comes from the **signer's** config. That's why the intermediate's rules live in `root.cnf`, and the leaf profiles in `intermediate.cnf`. A private key never leaves the component it belongs to: only the CSR goes to the CA.
 
 ### 2.1 The root (`root.cnf`, `[root_ext]`)
@@ -83,7 +85,10 @@ TinyShop Root CA          ECDSA P-384, 10 years   key encrypted, outside the rep
 | Basic Constraints | `critical, CA:TRUE, pathlen:1` | a CA, with at most **one** CA below it. A second safety net behind the intermediate's own `pathlen:0` |
 | Key Usage | `critical, keyCertSign, cRLSign` | its key may only sign certificates and revocation lists |
 | Subject Key Identifier | `hash` | a fingerprint of its key; certificates it signs carry it as their Authority Key Identifier, so verifiers find the right signer by **key**, not by name |
+| Name Constraints | `critical`, the same list as the intermediate (§2.2) | the root goes into the Windows trust store (TS-030). If its key were stolen, the thief could sign a new intermediate **without** constraints; the root's own list still stops it from faking any other website, for clients that apply constraints on a trust anchor (below) |
 | SAN, EKU | none | nobody connects to a root by name; an EKU would limit everything below it |
+
+**Which clients apply a root's name constraints?** The standard (RFC 5280) leaves it optional for a trust anchor. Chrome and Edge do for locally installed roots since version 112 (the opt-out policy, `EnforceLocalAnchorConstraintsEnabled`, is now obsolete in Edge). Firefox (NSS) and OpenSSL, which every TinyShop container uses, do too. That's why the **intermediate keeps its own copy**: constraints on a certificate *inside* the chain must be applied by every client. Decided in TS-029, question 4.
 
 Signed with SHA-384. `critical` means: a program that doesn't understand this extension must reject the certificate.
 
@@ -123,6 +128,7 @@ The CA's naming policy (`policy_leaf`, `policy_intermediate`): the CSR's `O` (Or
 | another root, even with **our root's name**, issues a TinyShop name | the trust store (signatures are checked by key) | 20: unable to get local issuer certificate |
 | a CA made below the intermediate with its stolen key | `pathlen` (intermediate and root) | 25: path length constraint exceeded |
 | a `server` certificate used as a client | EKU | 26: unsuitable certificate purpose |
+| the root's stolen key signs an intermediate **without** constraints, which issues `www.example.com` | the root's own name constraints | 47: permitted subtree violation (needs the root's key, so it runs in CI and when `TINYSHOP_ROOT_PASS` is set) |
 | a revoked certificate | the CRL, **only if the client checks it** | 23: certificate revoked |
 
 ### 2.5 Revocation
@@ -133,7 +139,7 @@ The intermediate can revoke a certificate and publish a CRL (Certificate Revocat
 |---|---|---|
 | a leaf's | be that one component, until its certificate expires (at most 30 days) | issue a new leaf; revoke the old one |
 | the intermediate's | issue certificates for **any TinyShop name**, but nothing outside the name constraints, and no further CAs | a new intermediate from the root; reissue every leaf |
-| the root's | everything, including new intermediates without constraints | a new root, replaced in **every** trust store. That's why its key is encrypted, offline, and used only every 2 years |
+| the root's | any TinyShop name, through new intermediates of their own; nothing outside the root's name constraints for clients that apply them (§2.1) | a new root, replaced in **every** trust store. That's why its key is encrypted, offline, and used only every 2 years |
 
 ## 3. Certificate inventory
 Issued by `issue-all.sh`. The CN (Common Name) is `<component>.tinyshop.internal`. Lifetime: 30 days.
@@ -155,7 +161,7 @@ A server sends `<component>.chain.crt`: its own certificate, then the intermedia
 ## 4. Who trusts what
 Nothing trusts the TinyShop root yet. The rule from TS-030 on (D30):
 - **Every internal client trusts only the TinyShop root**, not the operating system's public roots, and **always checks the hostname**. No "accept any certificate" anywhere, not even in development.
-- **The root goes into the Windows trust store** only so the browser can reach the frontend (TS-030). Its name constraints are on the intermediate, not on the root, so installing it is a real trust decision (TS-029, question 4).
+- **The root goes into the Windows trust store** only so the browser can reach the frontend (TS-030). The root carries the same name constraints as the intermediate, so for Chrome, Edge and Firefox it can vouch only for TinyShop's names, even if its key were stolen (§2.1). It's still a real trust decision: remove it when you no longer need it.
 
 ## 5. Runbooks
 All commands run in Git Bash (or any Linux shell) from `tinyshop/infrastructure/pki/`.

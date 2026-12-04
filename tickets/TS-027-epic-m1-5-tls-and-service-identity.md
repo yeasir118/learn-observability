@@ -136,3 +136,4 @@ TS-036  when it breaks: diagnosing TLS failures                          (blind 
 - 2026-11-20: Started with TS-028 (branch `TS-028-before-tls-situation`)
 - 2026-11-28: TS-028 done: the "before" capture, three public handshakes, the TLS 1.3 handshake and certificate fields, and the threat model (`notes/m1_5.md`, evidence in `notes/evidence/`). Optional spike TS-037 (HTTP versions) added at the assignee's request. Next: TS-029
 - 2026-11-28: TS-029 refined (5 → 8 points: scripts, a `pki` CI job, `tls.md`) and started
+- 2026-12-05: TS-029 in review: the two-tier PKI built by hand, then scripted (`tinyshop/infrastructure/pki/`), tested in CI (`pki` job) and documented in `tinyshop/docs/tls.md`. Extends D29: the root is name-constrained too (TS-029, decision 11). Next: TS-030

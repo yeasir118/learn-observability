@@ -102,5 +102,23 @@ expect_error 25 "a rogue CA below the intermediate" -CAfile "$ROOT" -untrusted "
 # 8. The server profile may not act as a client (EKU serverAuth only).
 expect_error 26 "payment-service (server) as a client" "${R[@]}" -purpose sslclient "$L/payment-service/payment-service.crt"
 
+# 9. The root's own name constraints: an intermediate WITHOUT constraints, signed with the root's
+#    key (as a thief of that key would), issues www.example.com. Needs the root's key and
+#    passphrase, so it runs in CI and wherever TINYSHOP_ROOT_PASS is set; otherwise it's skipped.
+ROOT_KEY="${TINYSHOP_ROOT_DIR:-$HOME/.tinyshop-pki/root}/root.key"
+if [[ -n "${TINYSHOP_ROOT_PASS:-}" && -f "$ROOT_KEY" ]]; then
+  printf '[ext]\nbasicConstraints = critical, CA:TRUE, pathlen:0\nkeyUsage = critical, keyCertSign, cRLSign\n' > "$TMP/free-int.cnf"
+  new_csr free-int "Unconstrained Issuing CA" DNS:free-int.tinyshop.internal
+  openssl x509 -req -in "$TMP/free-int.csr" -CA "$ROOT" -CAkey "$ROOT_KEY" -passin env:TINYSHOP_ROOT_PASS \
+    -days 1 -extfile "$TMP/free-int.cnf" -extensions ext -out "$TMP/free-int.crt" 2>/dev/null
+  new_csr free-example www.example.com DNS:www.example.com
+  openssl x509 -req -in "$TMP/free-example.csr" -CA "$TMP/free-int.crt" -CAkey "$TMP/free-int.key" \
+    -days 1 -copy_extensions copy -out "$TMP/free-example.crt" 2>/dev/null
+  expect_error 47 "www.example.com under an unconstrained intermediate (the root's own constraints)" \
+    -CAfile "$ROOT" -untrusted "$TMP/free-int.crt" "$TMP/free-example.crt"
+else
+  echo "SKIP  the root's own name constraints (needs TINYSHOP_ROOT_PASS and the root's key)"
+fi
+
 if [[ $FAILED -eq 0 ]]; then echo "All tests passed."; else echo "Some tests FAILED." >&2; fi
 exit $FAILED

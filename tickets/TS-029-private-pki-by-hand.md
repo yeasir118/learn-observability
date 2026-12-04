@@ -2,7 +2,7 @@
 key: TS-029
 title: A private PKI by hand (OpenSSL)
 type: Task
-status: In Progress
+status: In Review
 priority: High
 points: 8
 assignee: yeasir118
@@ -53,6 +53,7 @@ TinyShop Root CA         ECDSA P-384, 10 years   key encrypted, outside the repo
 | 8 | **Bash scripts**, run the same way in Git Bash and on the Ubuntu CI runner. | One implementation. |
 | 9 | **CI:** a new `pki` job, with no Docker: build a throwaway PKI (random passphrase), issue every leaf, and run the positive and negative checks. `ci-passed` needs it. | Fast, and AC2 becomes a permanent test. |
 | 10 | **`tinyshop/docs/tls.md` starts here:** the threat model (moved from TS-028's notes), the PKI, and the certificate inventory. | D39. |
+| 11 | **The root is name-constrained too** (phase 6, question 4), with the same list as the intermediate; the intermediate keeps its own copy. | The root goes into the Windows trust store (TS-030). Chrome, Edge, Firefox and OpenSSL apply a locally installed root's constraints, so a stolen root key can't fake other websites for them. RFC 5280 makes this optional, so the intermediate's copy stays for every other client. |
 
 ## Scope
 **In scope**
@@ -105,10 +106,10 @@ The assignee does the work in every phase; Claude briefs each one, then reviews 
 6. **Questions and close.**
 
 ## Acceptance criteria
-- [ ] AC1: One command creates the root and the intermediate; another issues a leaf for a given component, profile and names.
-- [ ] AC2: `openssl verify` accepts every leaf against the root through the intermediate, and checks the hostname. A leaf for a name outside the constraints (`example.com`) is rejected.
-- [ ] AC3: Every extension in every profile is explained in `tls.md`, together with the certificate inventory and the threat model.
-- [ ] AC4: No key or certificate under `pki/` is tracked by git, and the root key is outside the repository. CI generates its own PKI and runs AC2's checks.
+- [x] AC1: One command creates the root and the intermediate; another issues a leaf for a given component, profile and names.
+- [x] AC2: `openssl verify` accepts every leaf against the root through the intermediate, and checks the hostname. A leaf for a name outside the constraints (`example.com`) is rejected.
+- [x] AC3: Every extension in every profile is explained in `tls.md`, together with the certificate inventory and the threat model.
+- [x] AC4: No key or certificate under `pki/` is tracked by git, and the root key is outside the repository. CI generates its own PKI and runs AC2's checks.
 
 ## Technical notes
 - **Keys:** `openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384` (`P-256` for leaves); `-aes256` encrypts the key with a passphrase.
@@ -130,8 +131,8 @@ Write the answers in `notes/m1_5.md`.
 4. Do Windows and Chrome enforce name constraints on a root you install yourself? If they do, should TinyShop's root be constrained too? (It matters in TS-030, when the root goes into the Windows trust store.)
 
 ## Definition of done
-- [ ] All acceptance criteria met
-- [ ] Questions answered in `notes/`
+- [x] All acceptance criteria met
+- [x] Questions answered in `notes/`
 - [ ] The shared definition of done in [README.md](README.md#definition-of-done-applies-to-every-ticket) is met (CI, docs, review, merge)
 
 ## Activity log
@@ -142,3 +143,4 @@ Write the answers in `notes/m1_5.md`.
 - 2026-12-03: Phase 3 done: the signing half of `intermediate.cnf` with the `server` and `server-client` profiles, and `leaf.cnf`; three leaves issued by hand (gateway, payment-service, frontend)
 - 2026-12-05: Phase 4 done: eight tests (chain, missing intermediate, wrong name, `example.com` → error 47, expired, foreign root, rogue CA → `pathlen`, revocation and CRL); public snapshot in `notes/evidence/TS-029-pki/`
 - 2026-12-05: Phase 5 done: scripts `create-ca.sh`, `issue-leaf.sh`, `issue-all.sh`, `verify-all.sh` (13 positive and 8 negative checks); CI job `pki` (throwaway PKI, required by `ci-passed`); `tinyshop/docs/tls.md`
+- 2026-12-05: Phase 6 done: questions 1-4 answered in `notes/m1_5.md`. Question 4 led to decision 11: the root is name-constrained too (`verify-all.sh` test 9), and the PKI was rebuilt with the new root. All acceptance criteria met; In Review

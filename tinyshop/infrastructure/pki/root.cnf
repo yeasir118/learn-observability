@@ -32,6 +32,11 @@ keyUsage             = critical, keyCertSign, cRLSign
 # A hash of the public key. Certificates signed by this root carry the same value as their
 # Authority Key Identifier, which tells a verifier exactly which key signed them.
 subjectKeyIdentifier = hash
+# The same names as the intermediate (see [name_constraints] below). The root goes into the
+# Windows trust store (TS-030): if its key were stolen, these keep it from faking any website
+# for clients that enforce constraints on trust anchors (Chrome, Edge, Firefox, OpenSSL).
+# The intermediate keeps its own copy, which every client enforces (TS-029, question 4).
+nameConstraints      = critical, @name_constraints
 # No SAN: a root isn't a server; it's trusted because it's in the trust store, not by name.
 # No EKU: restricting a root's purposes would restrict every certificate below it.
 
@@ -85,6 +90,7 @@ authorityKeyIdentifier = keyid:always
 # constraints, even with a valid signature (decision D29).
 nameConstraints        = critical, @name_constraints
 
+# Used by both [root_ext] and [intermediate_ext].
 [name_constraints]
 # tinyshop.internal and every name under it (gateway.tinyshop.internal, ...).
 permitted;DNS.0 = tinyshop.internal

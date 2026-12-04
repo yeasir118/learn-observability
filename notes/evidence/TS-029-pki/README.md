@@ -2,6 +2,8 @@
 
 The public half of the PKI (Public Key Infrastructure) built by hand in TS-029 phases 1–4, frozen on 2026-12-05. The notes are in [m1_5.md](../../m1_5.md#ts-029-a-private-pki-by-hand).
 
+**This is the first root, without name constraints of its own.** In phase 6 (question 4), the root was recreated with the same name constraints as the intermediate, and everything below it was reissued. The live PKI no longer matches these files; they stay as the record of phases 1–4.
+
 **No private keys are here.** The live PKI is in `tinyshop/infrastructure/pki/out/` (git-ignored) and the root's key is in `~/.tinyshop-pki/root/`, outside the repository. Everything here is public by nature: a server hands its certificate to anyone who connects.
 
 Every `.crt` has a `.txt` next to it: the same certificate in readable form (`openssl x509 -noout -text`).
