@@ -2,7 +2,7 @@
 key: TS-029
 title: A private PKI by hand (OpenSSL)
 type: Task
-status: In Review
+status: Done
 priority: High
 points: 8
 assignee: yeasir118
@@ -133,7 +133,7 @@ Write the answers in `notes/m1_5.md`.
 ## Definition of done
 - [x] All acceptance criteria met
 - [x] Questions answered in `notes/`
-- [ ] The shared definition of done in [README.md](README.md#definition-of-done-applies-to-every-ticket) is met (CI, docs, review, merge)
+- [x] The shared definition of done in [README.md](README.md#definition-of-done-applies-to-every-ticket) is met (CI, docs, review, merge)
 
 ## Activity log
 - 2026-11-19: Created with epic TS-027
@@ -144,3 +144,4 @@ Write the answers in `notes/m1_5.md`.
 - 2026-12-05: Phase 4 done: eight tests (chain, missing intermediate, wrong name, `example.com` → error 47, expired, foreign root, rogue CA → `pathlen`, revocation and CRL); public snapshot in `notes/evidence/TS-029-pki/`
 - 2026-12-05: Phase 5 done: scripts `create-ca.sh`, `issue-leaf.sh`, `issue-all.sh`, `verify-all.sh` (13 positive and 8 negative checks); CI job `pki` (throwaway PKI, required by `ci-passed`); `tinyshop/docs/tls.md`
 - 2026-12-05: Phase 6 done: questions 1-4 answered in `notes/m1_5.md`. Question 4 led to decision 11: the root is name-constrained too (`verify-all.sh` test 9), and the PKI was rebuilt with the new root. All acceptance criteria met; In Review
+- 2026-12-05: Merged (pull request #56, CI green); Done

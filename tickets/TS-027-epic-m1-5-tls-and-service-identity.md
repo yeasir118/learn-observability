@@ -110,8 +110,8 @@ TS-036  when it breaks: diagnosing TLS failures                          (blind 
 
 ## Open questions (decided in the tickets named)
 - **Host development** (`dotnet run`, architecture.md §8): the same PKI with `localhost` certificates, or plaintext on the host only? (TS-031)
-- **Edge ports on Windows:** 443/80, or 8443/8080 if something on your machine already uses 443? (TS-030)
-- **HSTS for `localhost`:** an HSTS header on `localhost` can affect every other local development server in that browser. Send it only for a `tinyshop.internal` name, or with a short `max-age`? (TS-030)
+- **Edge ports on Windows:** 443/80, or 8443/8080 if something on your machine already uses 443? (TS-030) **Decided in TS-030:** HTTPS on host port 8443, and HTTP on 8000, which only redirects.
+- **HSTS for `localhost`:** an HSTS header on `localhost` can affect every other local development server in that browser. Send it only for a `tinyshop.internal` name, or with a short `max-age`? (TS-030) **Decided in TS-030:** never for `localhost`; only for `frontend.tinyshop.internal`, with a short `max-age`.
 - **nginx terminates TLS and opens a new TLS connection to the gateway** (termination and re-encryption), rather than passing the encrypted stream through: the standard for a proxy that routes by path. Confirmed in TS-031.
 - **Integration tests** (Testcontainers Postgres): with TLS, like production, or plaintext for speed? (TS-033)
 
@@ -137,3 +137,4 @@ TS-036  when it breaks: diagnosing TLS failures                          (blind 
 - 2026-11-28: TS-028 done: the "before" capture, three public handshakes, the TLS 1.3 handshake and certificate fields, and the threat model (`notes/m1_5.md`, evidence in `notes/evidence/`). Optional spike TS-037 (HTTP versions) added at the assignee's request. Next: TS-029
 - 2026-11-28: TS-029 refined (5 → 8 points: scripts, a `pki` CI job, `tls.md`) and started
 - 2026-12-05: TS-029 in review: the two-tier PKI built by hand, then scripted (`tinyshop/infrastructure/pki/`), tested in CI (`pki` job) and documented in `tinyshop/docs/tls.md`. Extends D29: the root is name-constrained too (TS-029, decision 11). Next: TS-030
+- 2026-12-05: TS-029 merged (pull request #56); done. TS-030 refined and started; it decides the open questions on edge ports and HSTS
