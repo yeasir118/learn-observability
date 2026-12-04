@@ -1,0 +1,43 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            e6:8e:8d:06:05:dc:2f:93:20:17:4b:13:b0:b1:cd:67
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=TinyShop, CN=TinyShop Issuing CA
+        Validity
+            Not Before: Dec  2 18:49:17 2026 GMT
+            Not After : Jan  1 18:49:17 2027 GMT
+        Subject: O=TinyShop, CN=frontend.tinyshop.internal
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:87:58:a0:5e:ad:3d:89:16:6e:2b:36:1d:60:3b:
+                    81:d2:cf:c5:f4:6c:ac:f9:2a:e7:f4:61:85:c4:57:
+                    c1:d7:9c:13:5d:d4:b1:75:99:52:fd:12:72:5d:c3:
+                    a8:86:81:93:50:a0:c4:2e:de:47:ff:94:9d:74:8c:
+                    c2:17:f2:8b:2c
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Key Identifier: 
+                AB:A1:F6:B6:70:97:21:CE:50:FA:33:2E:F9:C8:19:6C:19:C7:CB:F9
+            X509v3 Authority Key Identifier: 
+                6D:CD:D2:1A:D2:09:BD:72:DE:B0:88:C3:74:C4:3E:AF:5B:8B:F1:3E
+            X509v3 Subject Alternative Name: 
+                DNS:frontend.tinyshop.internal, DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:65:02:30:7c:b2:5f:ef:b1:67:05:2d:7f:bb:5c:51:bc:9b:
+        28:ec:39:0b:a3:ca:82:d5:94:47:28:07:8b:74:3a:fe:68:98:
+        cc:bb:36:93:bd:b8:a2:f8:7b:83:69:a6:f9:b1:f3:63:02:31:
+        00:fe:df:a3:e4:6a:4d:ae:5a:1e:9d:e2:66:87:9f:27:1f:14:
+        d6:80:1f:e6:da:63:61:80:2f:d6:3c:0f:cc:0f:df:38:38:1d:
+        f9:97:42:e4:f7:a5:ec:62:b2:b3:e4:92:72

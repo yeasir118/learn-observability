@@ -10,6 +10,7 @@ One folder per round, named after the ticket that produced it: `<ticket>-<short-
 |---|---|---|
 | [TS-028-before-tls/](TS-028-before-tls/) | TS-028 | `before.pcap`: order-service's traffic before TLS (HTTP, gRPC over h2c, Postgres), one order (id 1008). Read in [m1_5.md](../m1_5.md) |
 | [TS-028-handshake/](TS-028-handshake/) | TS-028 | `openssl` output for three public websites (Google, GitHub, Amazon): handshakes, certificate chains, four experiments |
+| [TS-029-pki/](TS-029-pki/) | TS-029 | A snapshot of TinyShop's private PKI (public files only, no keys): the root, the intermediate, three leaves, the CA records, a CRL, and the certificates from the negative tests |
 
 Each round's own README lists the commands that produced its files.
 

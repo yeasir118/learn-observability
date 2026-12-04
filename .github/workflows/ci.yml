@@ -216,6 +216,37 @@ jobs:
           echo "Checking ${#scripts[@]} script(s):" "${scripts[@]}"
           docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:v0.10.0 "${scripts[@]}"
 
+  # TS-029: builds TinyShop's private PKI from scratch (root, intermediate, a leaf for every
+  # component) and proves it accepts what it should and rejects what it shouldn't
+  # (verify-all.sh: hostnames, name constraints, expiry, a foreign root, pathlen, EKU).
+  # Everything is throwaway: a random root passphrase, files in runner.temp, nothing kept.
+  # No Docker: only the runner's own OpenSSL.
+  pki:
+    name: pki
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build a throwaway PKI and run every test
+        working-directory: tinyshop/infrastructure/pki
+        env:
+          # Outside the checkout, so nothing generated can ever end up in the repository,
+          # and runner.temp is wiped when the job ends.
+          TINYSHOP_ROOT_DIR: ${{ runner.temp }}/pki/root
+          TINYSHOP_PKI_OUT: ${{ runner.temp }}/pki/out
+        run: |
+          openssl version
+          # A new random passphrase for every run: this root is thrown away with the runner,
+          # so there's nothing to protect and no secret to store.
+          TINYSHOP_ROOT_PASS=$(openssl rand -hex 32); export TINYSHOP_ROOT_PASS
+          ./create-ca.sh
+          ./issue-all.sh
+          ./verify-all.sh
+
   # Builds each containerized service's image, exactly as Compose will: from the same build
   # context, which is tinyshop/ for the .NET services (they need shared/ and proto/) and the
   # frontend's own folder for the frontend (TS-015, decision 9). The Dockerfile is always
@@ -363,7 +394,7 @@ jobs:
     # Run even when a needed job failed or was skipped. Without this, ci-passed would itself be
     # skipped, and GitHub treats a skipped required check as passing.
     if: always()
-    needs: [proto, compose, dotnet, frontend, service-boundaries, image, shell, system]
+    needs: [proto, compose, dotnet, frontend, service-boundaries, image, shell, pki, system]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

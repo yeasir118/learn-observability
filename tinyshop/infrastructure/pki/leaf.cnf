@@ -1,0 +1,27 @@
+# A TinyShop component's CSR (TS-029): the component ASKS for a certificate.
+# It only says who it is: a name and its names (SAN). The intermediate's profile decides
+# everything else (CA:FALSE, key usage, EKU, lifetime) when it signs.
+# The names change per component, so they come from environment variables:
+#
+#   export LEAF_CN=gateway.tinyshop.internal LEAF_SAN=DNS:gateway.tinyshop.internal
+#   openssl req -new -key gateway.key -config leaf.cnf -out gateway.csr
+#
+# (Not "-subj /CN=...": Git Bash turns "/CN=..." into a Windows path.)
+
+[req]
+prompt             = no
+distinguished_name = leaf_dn
+# The extensions to put in the CSR (the SAN below).
+req_extensions     = leaf_req_ext
+default_md         = sha256
+
+[leaf_dn]
+# Must equal the intermediate's O: intermediate.cnf's policy_leaf says "organizationName = match".
+O  = TinyShop
+# $ENV::NAME (two colons) reads an environment variable.
+CN = $ENV::LEAF_CN
+
+[leaf_req_ext]
+# The names clients check, e.g. "DNS:frontend.tinyshop.internal,DNS:localhost,IP:127.0.0.1".
+# Copied into the certificate by intermediate.cnf's "copy_extensions = copy".
+subjectAltName = $ENV::LEAF_SAN

@@ -1,0 +1,43 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            e6:8e:8d:06:05:dc:2f:93:20:17:4b:13:b0:b1:cd:66
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: O=TinyShop, CN=TinyShop Issuing CA
+        Validity
+            Not Before: Dec  2 18:46:43 2026 GMT
+            Not After : Jan  1 18:46:43 2027 GMT
+        Subject: O=TinyShop, CN=payment-service.tinyshop.internal
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:df:1d:78:75:f8:ef:9c:4e:0a:40:8c:ab:59:25:
+                    8e:c1:e7:aa:95:63:a4:fd:5d:4e:bb:cb:51:7b:f8:
+                    a0:85:9a:ad:b1:68:03:ef:5e:ba:ec:c5:90:0e:ab:
+                    7c:d0:c4:05:91:a3:0a:08:29:32:db:40:ae:01:cc:
+                    67:76:87:84:98
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Key Identifier: 
+                10:BF:3C:2C:83:66:98:B9:9F:0E:8E:D9:8D:A4:46:3E:97:05:04:97
+            X509v3 Authority Key Identifier: 
+                6D:CD:D2:1A:D2:09:BD:72:DE:B0:88:C3:74:C4:3E:AF:5B:8B:F1:3E
+            X509v3 Subject Alternative Name: 
+                DNS:payment-service.tinyshop.internal
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:65:02:31:00:f8:5c:4a:0a:45:bb:fe:4b:27:99:49:bf:3b:
+        a7:98:e2:77:93:52:3d:6c:33:aa:2e:69:4e:88:3f:be:2e:1a:
+        a5:75:fb:64:bc:38:fc:36:0a:ab:1f:ca:36:3c:1e:e8:b1:02:
+        30:64:23:5e:40:3f:25:06:b0:e2:30:f3:d3:01:1e:a1:80:3c:
+        c2:d0:fd:f8:ce:c7:9c:2f:5c:eb:8a:ee:ff:a4:82:46:c1:d9:
+        fb:b3:eb:cd:dd:ea:29:46:16:b2:a6:ce:a1
