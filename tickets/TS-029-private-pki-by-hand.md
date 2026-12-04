@@ -141,3 +141,4 @@ Write the answers in `notes/m1_5.md`.
 - 2026-12-02: Phase 2 done: the intermediate (`intermediate.cnf`; `[intermediate_ext]` and `[name_constraints]` in `root.cnf`), signed by the root with `openssl ca`
 - 2026-12-03: Phase 3 done: the signing half of `intermediate.cnf` with the `server` and `server-client` profiles, and `leaf.cnf`; three leaves issued by hand (gateway, payment-service, frontend)
 - 2026-12-05: Phase 4 done: eight tests (chain, missing intermediate, wrong name, `example.com` → error 47, expired, foreign root, rogue CA → `pathlen`, revocation and CRL); public snapshot in `notes/evidence/TS-029-pki/`
+- 2026-12-05: Phase 5 done: scripts `create-ca.sh`, `issue-leaf.sh`, `issue-all.sh`, `verify-all.sh` (13 positive and 8 negative checks); CI job `pki` (throwaway PKI, required by `ci-passed`); `tinyshop/docs/tls.md`

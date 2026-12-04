@@ -51,7 +51,7 @@ tinyshop/
 │   ├── TinyShop.Testing/         test support (assertions, Postgres fixture base); test projects only
 │   └── tests/                    unit tests for the shared code
 ├── proto/                        protobuf contracts (buf module root)
-├── docs/                         this document, contracts.md, faults.md (the fault switches, TS-016), ...
+├── docs/                         this document, contracts.md, faults.md (the fault switches, TS-016), tls.md (TS-029), ...
 └── infrastructure/               everything that runs the system but isn't application code
     ├── compose/
     │   ├── compose.yaml          the single Compose file for the whole system
