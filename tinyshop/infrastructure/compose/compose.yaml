@@ -371,14 +371,28 @@ services:
     # The stack's one published port (architecture.md §2). On all interfaces, on purpose: other
     # devices on your LAN can open the app (AC10). Unlike the debug proxies, which publish on
     # 127.0.0.1 only. 8080 inside: the unprivileged nginx can't bind ports below 1024.
+    # 8443: HTTPS (TS-030, decision 1); the browser uses https://localhost:8443.
     ports:
       - "8000:8080"
+      - "8443:8443"
+    # The frontend's certificate chain and key from the TinyShop PKI (TS-029), issued by
+    # pki/issue-all.sh into the git-ignored pki/out/. Two files, read-only (:ro), not the whole
+    # folder: the CSR has no business in the container. Never copied into the image (decision 5).
+    volumes:
+      - ../pki/out/leaves/frontend/frontend.chain.crt:/etc/nginx/tls/frontend.chain.crt:ro
+      - ../pki/out/leaves/frontend/frontend.key:/etc/nginx/tls/frontend.key:ro
     networks:
       # edge-network: its one neighbour is the gateway. Not backend-network, so the browser's
       # entry point can't reach a service or database directly (architecture.md §3).
-      - edge-network
+      # The alias is the name in the frontend's certificate (D29): a client that calls it by
+      # this name passes the hostname check; "frontend" alone isn't in the certificate.
+      edge-network:
+        aliases:
+          - frontend.tinyshop.internal
       # The load generator's way in (TS-017). Its only other member is the load generator.
-      - load-network
+      load-network:
+        aliases:
+          - frontend.tinyshop.internal
     # No depends_on (decision 3): nginx resolves "gateway" per request, so it starts without
     # one, answers its own 502 upstream_unreachable for /api/ meanwhile, and follows a
     # recreated gateway to its new IP without a restart.
