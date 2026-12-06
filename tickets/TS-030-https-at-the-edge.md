@@ -120,3 +120,4 @@ Write the answers in `notes/m1_5.md`.
 - 2026-11-19: Created with epic TS-027
 - 2026-12-05: Refined: decisions 1-8 (ports 8443/8000, HSTS only for `frontend.tinyshop.internal`, the user trust store, k6 by name with `SSL_CERT_FILE`, a throwaway PKI in CI), phases, final acceptance criteria and questions. Started (branch `TS-030-https-at-edge`)
 - 2026-12-05: Phase 1 done: nginx serves HTTPS on 8443 (Mozilla intermediate, HTTP/2; TLS 1.3 with X25519MLKEM768, TLS 1.2, TLS 1.1 refused), certificate and key mounted read-only, alias `frontend.tinyshop.internal`
+- 2026-12-07: Phase 2 done: 8000 only redirects (301 to https on 8443), HSTS `max-age=300` only for `frontend.tinyshop.internal` (`add_header_inherit merge`), `server_tokens off`, the health check over HTTPS against our root

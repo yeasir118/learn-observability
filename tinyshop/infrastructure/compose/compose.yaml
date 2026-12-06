@@ -368,19 +368,23 @@ services:
       # The frontend's own folder, not tinyshop/ like the .NET services: it needs nothing shared,
       # and services/frontend/.dockerignore (not tinyshop/.dockerignore) applies (decision 9).
       context: ../../services/frontend
-    # The stack's one published port (architecture.md §2). On all interfaces, on purpose: other
+    # The stack's entry point (architecture.md §2). On all interfaces, on purpose: other
     # devices on your LAN can open the app (AC10). Unlike the debug proxies, which publish on
-    # 127.0.0.1 only. 8080 inside: the unprivileged nginx can't bind ports below 1024.
-    # 8443: HTTPS (TS-030, decision 1); the browser uses https://localhost:8443.
+    # 127.0.0.1 only. Inside, 8080 and 8443: the unprivileged nginx can't bind ports below 1024.
+    #   8443  HTTPS, the shop: https://localhost:8443 (TS-030, decision 1)
+    #   8000  plain HTTP, only redirects to https://<host>:8443 (decision 2; the 8443 in
+    #         default.conf's redirect must match the published port here)
     ports:
       - "8000:8080"
       - "8443:8443"
     # The frontend's certificate chain and key from the TinyShop PKI (TS-029), issued by
     # pki/issue-all.sh into the git-ignored pki/out/. Two files, read-only (:ro), not the whole
     # folder: the CSR has no business in the container. Never copied into the image (decision 5).
+    # The root (public) is for the health check below, which verifies the certificate.
     volumes:
       - ../pki/out/leaves/frontend/frontend.chain.crt:/etc/nginx/tls/frontend.chain.crt:ro
       - ../pki/out/leaves/frontend/frontend.key:/etc/nginx/tls/frontend.key:ro
+      - ../pki/out/root.crt:/etc/nginx/tls/root.crt:ro
     networks:
       # edge-network: its one neighbour is the gateway. Not backend-network, so the browser's
       # entry point can't reach a service or database directly (architecture.md §3).
@@ -401,7 +405,10 @@ services:
       # gateway must not make the entry point unhealthy, like the gateway's own check.
       # 127.0.0.1, not localhost: inside the container, localhost resolves to ::1 first, and nginx
       # listens on IPv4 only (see default.conf). BusyBox wget would get "Connection refused".
-      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/ || exit 1"]
+      # Over HTTPS (TS-030): plain 8080 only redirects now. The image's wget uses OpenSSL
+      # (ssl_client) and verifies the certificate, against our root only (SSL_CERT_FILE), and
+      # checks the name: 127.0.0.1 is in the frontend's SAN. Never --no-check-certificate (D30).
+      test: ["CMD-SHELL", "SSL_CERT_FILE=/etc/nginx/tls/root.crt wget -q --spider https://127.0.0.1:8443/ || exit 1"]
       interval: 10s
       timeout: 3s
       retries: 3
